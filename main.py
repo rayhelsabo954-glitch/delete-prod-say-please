@@ -18,6 +18,7 @@ def main():
     # rather than submit an invalid entry if the copy is edited later.
     assert 1 <= len(ENTRY) <= 200, len(ENTRY)
     assert "\n" not in ENTRY
+    assert ENTRY == ENTRY.strip() and ENTRY.endswith("too.")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
